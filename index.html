@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700&family=Noto+Sans+Bengali:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { serif: ['"Instrument Serif"', 'serif'], sans: ['"Inter Tight"', '"Noto Sans Bengali"', '"Noto Sans Devanagari"', 'sans-serif'] },
+  colors: { cobalt: '#2338FF', ink: '#0A0A12', chalk: '#F2F3FA', tang: '#FF8A3D', dim: '#8B8DA8' }
+}}}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #0A0A12; color: #F2F3FA; font-family: 'Inter Tight', 'Noto Sans Bengali', 'Noto Sans Devanagari', sans-serif; overflow-x: hidden; }
+  .swap { animation: swap .7s cubic-bezier(.2,.8,.2,1); }
+  @keyframes swap { from { transform: translateY(55%); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .intro > * { opacity: 0; animation: up 1s cubic-bezier(.2,.8,.2,1) forwards; }
+  .intro > *:nth-child(2) { animation-delay: .15s; } .intro > *:nth-child(3) { animation-delay: .3s; } .intro > *:nth-child(4) { animation-delay: .45s; }
+  .fade { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s; }
+  .fade.in { opacity: 1; transform: none; }
+  .bar { width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .arch { border-radius: 999px 999px 24px 24px; }
+  .marq { display: flex; width: max-content; animation: marq 40s linear infinite; }
+  .marq.rev { animation-direction: reverse; animation-duration: 50s; }
+  @keyframes marq { to { transform: translateX(-50%); } }
+  .w { opacity: .15; transition: opacity .35s; }
+  summary::-webkit-details-marker { display: none; }
+  #track { will-change: transform; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #FF8A3D; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .marq { animation: none; } .swap, .intro > * { animation: none; opacity: 1; } .fade { transition: none; opacity: 1; transform: none; } .bar { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+const CONFIG = {
+  // ---- BASIC INFO ----
+  name: "Noor",
+  role: "Founder & app developer",
+  location: "Chittagong, Bangladesh",
+  tagline: "I build fashion brands and apps, from the first idea to the first sale.",
+  now: "Building a few new things",
+  email: "noordev.workspace@gmail.com",
+  photo: "pictures/WhatsApp Image 2026-11-28 at 8.10.58 AM.jpeg",
+  photoPosition: "25% 50%",
+
+  // ---- GREETINGS that rotate in the hero (one per language you speak) ----
+  greetings: ["Ciao", "হ্যালো", "हैलो", "Hello"],
+
+  // ---- NUMBERS (count up on scroll) ----
+  stats: [
+    { prefix: "৳", n: 56, suffix: "k", label: "Revenue with AlphaGigs, ÀVCHE And Imported products" },
+    { prefix: "", n: 4,  suffix: "+", label: "Ventures started" },
+    { prefix: "", n: 4,  suffix: "",  label: "Languages spoken" }
+  ],
+
+  // ---- ABOUT ----
+  about: [
+    "I'm a 20-year-old founder and developer from Chittagong. Before I turned 20 I had already imported products, led teams and built brands and websites.",
+    "I've started a lot of things. Some grew, some failed, and every one taught me something. AlphaGigs reached 30k in revenue, ÀVCHE is a quiet-luxury slow-fashion label."
+  ],
+
+  // ---- PROJECTS (only items with a real link become clickable links) ----
+ projects: [
+    { title: "ÀVCHE",     status: "Building now", desc: "A quiet-luxury slow-fashion brand. Cucito in te.", tags: "Brand · Fashion · Web", image: "pictures/1.png", link: "https://www.instagram.com/avche.maison/" },
+    { title: "AlphaGigs", status: "Closed · 30k revenue", desc: "A clothing brand I built from zero to 30k in revenue.", tags: "Brand · Clothing · Sales", image: "pictures/alphagigs.jpg", link: "#" },
+    { title: "Baraqah",   status: "Closed · 26k revenue", desc: "Founded an online retail brand specializing in direct-from-China product sourcing and sales via Facebook.", tags: "E-Commerce · Sourcing · Brand", image: "pictures/bar.png", link: "#" },
+    { title: "Astralis",  status: "Soon", desc: "A robotics project I'm working on.", tags: "AI", image: "pictures/astralis.png", link: "#" },
+    { title: "Intersting learning-IL", status: "Project", desc: "Educational technology project.", tags: "EdTech · App", image: "pictures/channels4_profile.jpg", link: "#" }
+  ],
+
+  // ---- LANGUAGES (pct = bar fill 0–100) ----
+  languages: [
+    { name: "Bangla",  level: "Native",       pct: 100, hello: "কেমন আছো?" },
+    { name: "Hindi",   level: "Great",        pct: 85,  hello: "कैसे हो?" },
+    { name: "English", level: "Good",         pct: 70,  hello: "How are you?" },
+    { name: "Italian", level: "Intermediate", pct: 50,  hello: "Come stai?" }
+  ],
+
+  highlights: [
+    { title: "Imported products", text: "Sourced and imported products, including from China." },
+    { title: "Led teams", text: "Managed teams across my ventures." },
+    { title: "Built brands and websites", text: "Created brand identities and sites from scratch." }
+  ],
+
+  statement: "I've built a lot of things. Some grew, some failed, and all of them taught me something. I keep building, and every round I build better.",
+
+  ticker: ["Build", "Fail", "Learn", "Repeat"],
+
+  // ---- WHAT YOU BELIEVE ----
+  principles: [
+    { title: "Start before you're ready", text: "Waiting feels safe. Shipping teaches faster." },
+    { title: "Failure is data",           text: "Every project that closed told me something a success never could." },
+    { title: "Quiet beats loud",          text: "Good work and good taste don't need to shout." },
+    { title: "Own the whole thing",       text: "Design, code, sell, support. Knowing every part makes decisions faster." },
+    { title: "Keep going",                text: "Most of what I've built started after something else stopped." }
+  ],
+
+  // ---- WHAT'S NEXT ----
+  next: [
+    { title: "Ship more",        text: "Keep building and launching new products." },
+    { title: "Grow what works",  text: "Put more time into the brands and apps that are growing." },
+    { title: "Share the story",  text: "Keep learning in public, failures included." }
+  ],
+
+  // ---- ALL YOUR VENTURES ----
+  ventures: [
+    { year: "Now",      name: "ÀVCHE",     outcome: "Growing",        lesson: "Quiet luxury, built slowly and on purpose." },
+    { year: "Past",     name: "AlphaGigs", outcome: "Closed",         lesson: "Reached 30k in revenue." },
+    { year: "Past",     name: "Baraqah",   outcome: "Learned",        lesson: "At first, I was afraid to import products because I didn't know how the process worked. However, I finally managed to import products from abroad and earned almost BDT 20,000 by selling them." },
+    { year: "Learning", name: "Astralis",  outcome: "still learning", lesson: "I am now able to build functional robotic hands, but I still need to continue learning and studying to improve their accuracy, precision, and overall performance." }
+  ],
+
+  // ---- WHAT YOU DO ----
+  services: [
+    { title: "Brand building",     text: "Names, identity, collections and websites for fashion and lifestyle brands." },
+    { title: "Sourcing & importing", text: "Finding suppliers and bringing products in, including from China." },
+    { title: "Team leadership",    text: "Building and managing small teams that ship." }
+  ],
+
+  // ---- SKILLS (scrolling band) ----
+  skills: ["Supabase", "Python", "AI", "web design", "UI design", "Branding", "Sourcing", "Team leadership", "Fashion"],
+
+  // ---- HOW YOU WORK ----
+  process: [
+    { title: "Idea",   text: "Find the problem and the people who feel it." },
+    { title: "Build",  text: "Make a simple first version, fast." },
+    { title: "Launch", text: "Put it in front of real customers." },
+    { title: "Grow",   text: "Listen, fix, repeat, and keep what works." }
+  ],
+
+  // ---- JOURNEY ----
+  journey: [
+    { year: "Early", title: "First ventures", text: "Imported products from China, managed teams, built brands and websites." },
+    { year: "Then",  title: "Many ventures",  text: "Started a lot of things. Some grew, some failed. One clothing brand, AlphaGigs, reached 30k in revenue." },
+    { year: "Now",   title: "ÀVCHE, right now", text: "Founder & CEO of a quiet-luxury slow-fashion label." }
+  ],
+
+  // ---- SOCIAL LINKS ----
+  socials: [
+    { label: "Facebook",  url: "https://www.facebook.com/iamnoor0" },
+    { label: "Instagram", url: "https://www.instagram.com/____iamnoor_____/" },
+    { label: "LinkedIn",  url: "https://www.linkedin.com/in/i-am-noor-709475280/" },
+    { label: "GitHub",    url: "https://github.com/noordevworkspace-commits" }
+  ]
+};
+</script>
+<!-- ============ END OF EDIT AREA ============ -->
+
+<div id="bar" class="fixed top-0 left-0 h-1 bg-tang z-50" style="width:0"></div>
+
+<header class="fixed top-0 inset-x-0 z-40 mix-blend-difference text-white">
+  <nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <a href="#top" id="navName" class="font-serif italic text-3xl"></a>
+    <div class="hidden sm:flex gap-8 text-sm">
+      <a href="#work" class="hover:underline">Work</a>
+      <a href="#about" class="hover:underline">About</a>
+      <a href="#languages" class="hover:underline">Languages</a>
+      <a href="#contact" class="hover:underline">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="bg-cobalt min-h-screen">
+    <div class="max-w-7xl mx-auto px-6 pt-32 pb-14 min-h-screen flex flex-col justify-between">
+      <div class="intro relative">
+        <p id="heroRole" class="text-chalk/80 text-lg mb-4"></p>
+        <p id="nowPill" class="inline-flex items-center gap-2 bg-ink/30 rounded-full px-4 py-1.5 text-sm mb-6"><span class="w-2 h-2 rounded-full bg-tang animate-pulse"></span><span id="heroNow"></span></p>
+        <div class="font-serif leading-[.88] tracking-tight text-[26vw] sm:text-[17vw] lg:text-[15rem]">
+          <div class="h-[1em] overflow-hidden italic"><span id="greet" class="inline-block"></span><span>,</span></div>
+          <div class="-mt-[.12em]">I'm <span id="heroName"></span>.</div>
+        </div>
+        <div id="heroPhoto" class="hidden md:block absolute right-0 bottom-0 w-60 lg:w-72"></div>
+      </div>
+      <div class="flex flex-wrap items-end justify-between gap-6 mt-12">
+        <p id="heroTag" class="text-xl sm:text-2xl max-w-md leading-snug"></p>
+        <div class="flex gap-3">
+          <a href="#work" class="px-7 py-3.5 rounded-full bg-chalk text-ink font-medium hover:bg-tang transition">See my work</a>
+          <a href="#contact" class="px-7 py-3.5 rounded-full border border-chalk/50 hover:bg-chalk hover:text-ink transition">Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="bg-ink border-b border-white/10">
+    <div id="stats" class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 sm:grid-cols-3 gap-10"></div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="max-w-7xl mx-auto px-6 py-32 sm:py-44">
+    <p id="statement" class="font-serif text-4xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight max-w-5xl"></p>
+  </section>
+
+  <!-- VENTURES -->
+  <section id="ventures" class="max-w-7xl mx-auto px-6 pb-32">
+    <h2 class="font-serif text-6xl sm:text-8xl leading-[.9] mb-6 fade">Wins, misses <span class="italic text-tang">and lessons</span></h2>
+    <p id="tally" class="text-dim text-xl mb-14 fade"></p>
+    <div id="vent"></div>
+  </section>
+
+  <!-- WHAT I DO -->
+  <section id="services" class="max-w-7xl mx-auto px-6 pb-32">
+    <h2 class="font-serif text-6xl sm:text-8xl leading-[.9] mb-14 fade">What I <span class="italic text-tang">do</span></h2>
+    <div id="svc" class="grid sm:grid-cols-2 gap-6"></div>
+  </section>
+
+  <!-- WORK: scrolls sideways while you scroll down -->
+  <section id="work" class="relative">
+    <div class="sticky top-0 h-screen overflow-hidden flex items-center">
+      <div id="track" class="flex items-center gap-6 sm:gap-10 pl-6 sm:pl-16 pr-16">
+        <div class="shrink-0 w-[70vw] sm:w-[28rem] pr-6">
+          <h2 class="font-serif text-7xl sm:text-9xl leading-[.9]">Selected <span class="italic text-tang">work</span></h2>
+          <p class="text-dim mt-6">Keep scrolling →</p>
+        </div>
+        <div id="cards" class="flex gap-6 sm:gap-10"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS BAND -->
+  <div class="overflow-hidden py-10 border-y border-white/10"><div id="skillBand" class="marq rev font-serif italic text-6xl sm:text-8xl" style="color:transparent;-webkit-text-stroke:1.2px #F2F3FA"></div></div>
+
+  <!-- ABOUT (light section) -->
+  <section id="about" class="bg-chalk text-ink">
+    <div class="max-w-7xl mx-auto px-6 py-28 grid md:grid-cols-[1fr_1.5fr] gap-12">
+      <h2 class="font-serif text-6xl sm:text-8xl leading-[.9] fade">About <span class="italic text-cobalt">me</span></h2>
+      <div id="aboutText" class="space-y-6 text-xl sm:text-2xl leading-snug max-w-2xl fade"></div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section id="highlights" class="max-w-7xl mx-auto px-6 py-28">
+    <h2 class="font-serif text-6xl sm:text-8xl leading-[.9] mb-14 fade">More things <span class="italic text-tang">I've done</span></h2>
+    <div id="hl"></div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="bg-tang text-ink overflow-hidden py-6"><div id="ticker" class="marq font-serif italic text-7xl sm:text-9xl"></div></div>
+
+  <!-- PRINCIPLES -->
+  <section id="principles" class="max-w-7xl mx-auto px-6 py-28">
+    <h2 class="font-serif text-6xl sm:text-8xl leading-[.9] mb-14 fade">What I <span class="italic text-tang">believe</span></h2>
+    <div id="prin"></div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="max-w-7xl mx-auto px-6 pb-28">
+    <h2 class="font-serif text-6xl sm:text-8xl leading-[.9] mb-14 fade">How I <span class="italic text-tang">work</span></h2>
+    <div id="steps" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12"></div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section id="languages" class="max-w-7xl mx-auto px-6 py-28">
+    <h2 class="font-serif text-6xl sm:text-8xl leading-[.9] mb-16 fade">Four languages, <span class="italic text-tang">one voice</span></h2>
+    <div id="langs" class="grid sm:grid-cols-2 gap-x-16 gap-y-12"></div>
+  </section>
+
+  <!-- WHAT'S NEXT -->
+  <section id="next" class="max-w-7xl mx-auto px-6 py-28">
+    <h2 class="font-serif text-6xl sm:text-8xl leading-[.9] mb-14 fade">What's <span class="italic text-tang">next</span></h2>
+    <div id="nx" class="grid md:grid-cols-3 gap-8"></div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey" class="max-w-7xl mx-auto px-6 pb-28">
+    <ol id="timeline" class="border-l-2 border-tang ml-1 space-y-12 max-w-2xl"></ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-cobalt">
+    <div class="max-w-7xl mx-auto px-6 py-28 sm:py-40">
+      <h2 class="font-serif text-7xl sm:text-[10rem] leading-[.85] tracking-tight">Let's make<br><span class="italic">something.</span></h2>
+      <a id="mailBtn" class="inline-block mt-12 font-serif text-3xl sm:text-6xl border-b-2 border-chalk pb-1 hover:text-tang hover:border-tang transition"></a>
+      <div id="socials" class="mt-14 flex flex-wrap gap-3"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="px-6 py-8 text-sm text-dim flex flex-wrap justify-between gap-2 max-w-7xl mx-auto">
+  <span id="copy"></span><span id="loc"></span>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id), C = CONFIG;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const pic = (src, alt, cls = "", pos = "") => (!src || src === "#")
+  ? `<div class="${cls} flex items-center justify-center bg-gradient-to-br from-[#1a1a40] to-cobalt text-chalk/60 text-sm">Add image</div>`
+  : `<img src="${src}" alt="${alt}" class="${cls} object-cover"${pos ? ` style="object-position:${pos}"` : ""}>`;
+
+// ---- fill content ----
+document.title = `${C.name} – Portfolio`;
+$("navName").textContent = C.name;
+$("heroRole").textContent = `${C.role}, ${C.location}`;
+$("heroName").textContent = C.name;
+$("heroTag").textContent = C.tagline;
+$("heroNow").textContent = C.now; if (!C.now) $("nowPill").style.display = "none";
+$("statement").innerHTML = C.statement.split(" ").map(w => `<span class="w">${w}</span>`).join(" ");
+const badge = o => /grew|growing|live/i.test(o) ? "bg-tang text-ink" : /closed/i.test(o) ? "border border-white/40" : "border border-tang text-tang";
+const won = C.ventures.filter(v => /grew|growing|live/i.test(v.outcome)).length, lost = C.ventures.filter(v => /closed/i.test(v.outcome)).length;
+$("tally").textContent = `${won} grew · ${lost} closed · ${C.ventures.length} lessons`;
+$("vent").innerHTML = C.ventures.map(v => `<div class="fade grid sm:grid-cols-[6rem_1.2fr_2fr_auto] gap-2 sm:gap-8 items-baseline border-t border-white/15 py-7"><span class="text-dim">${v.year}</span><h3 class="font-serif text-4xl">${v.name}</h3><p class="text-dim text-lg">${v.lesson}</p><span class="justify-self-start text-sm rounded-full px-4 py-1 ${badge(v.outcome)}">${v.outcome}</span></div>`).join("") + `<div class="border-t border-white/15"></div>`;
+$("ticker").innerHTML = [0, 1].map(() => C.ticker.concat(C.ticker).map(t => `<span class="px-8 whitespace-nowrap">${t} <span class="not-italic px-6">✦</span></span>`).join("")).join("");
+$("prin").innerHTML = C.principles.map((x, i) => `<div class="fade grid sm:grid-cols-[6rem_1fr_1fr] gap-2 sm:gap-8 items-baseline border-t border-white/15 py-8"><span class="font-serif text-5xl text-tang">${String(i + 1).padStart(2, "0")}</span><h3 class="font-serif text-4xl sm:text-5xl">${x.title}</h3><p class="text-dim text-lg">${x.text}</p></div>`).join("") + `<div class="border-t border-white/15"></div>`;
+$("nx").innerHTML = C.next.map(n => `<div class="fade border-t border-tang pt-6"><h3 class="font-serif text-4xl">${n.title}</h3><p class="text-dim mt-3 text-lg">${n.text}</p></div>`).join("");
+$("svc").innerHTML = C.services.map((v, i) => `<div class="fade rounded-3xl bg-white/5 p-8 sm:p-10 min-h-[16rem] flex flex-col justify-between hover:bg-cobalt transition duration-500"><span class="font-serif text-6xl text-tang">${String(i + 1).padStart(2, "0")}</span><div><h3 class="font-serif text-4xl">${v.title}</h3><p class="text-chalk/70 mt-2 text-lg">${v.text}</p></div></div>`).join("");
+$("skillBand").innerHTML = [0, 1].map(() => C.skills.map(k => `<span class="px-8 whitespace-nowrap">${k}</span>`).join("")).join("");
+$("steps").innerHTML = C.process.map((st, i) => `<div class="fade border-t border-white/20 pt-6"><span class="font-serif text-6xl text-tang">${i + 1}</span><h3 class="font-serif text-4xl mt-3">${st.title}</h3><p class="text-dim mt-2 text-lg">${st.text}</p></div>`).join("");
+$("hl").innerHTML = C.highlights.map((h, i) => `<div class="fade grid sm:grid-cols-[5rem_1fr_1.4fr] gap-2 sm:gap-8 items-baseline border-t border-white/15 py-7"><span class="text-tang">${String(i + 1).padStart(2, "0")}</span><h3 class="font-serif text-3xl sm:text-4xl">${h.title}</h3><p class="text-dim text-lg">${h.text}</p></div>`).join("") + `<div class="border-t border-white/15"></div>`;
+$("heroPhoto").innerHTML = pic(C.photo, C.name, "arch w-full aspect-[3/4] shadow-2xl shadow-black/30", C.photoPosition);
+$("mailBtn").textContent = C.email; $("mailBtn").href = `mailto:${C.email}`;
+$("copy").textContent = `© ${new Date().getFullYear()} ${C.name}`; $("loc").textContent = C.location;
+$("aboutText").innerHTML = C.about.map(p => `<p>${p}</p>`).join("");
+$("stats").innerHTML = C.stats.map(s => `<div class="fade"><div class="font-serif text-8xl sm:text-9xl leading-none">${s.prefix}<span data-n="${s.n}" data-s="${s.suffix}">0</span></div><p class="text-dim mt-3">${s.label}</p></div>`).join("");
+$("cards").innerHTML = C.projects.map(p => {
+  const cardBody = `
+    <div class="overflow-hidden rounded-2xl">${pic(p.image, p.title, "w-full aspect-[4/5] transition duration-700 group-hover:scale-105")}</div>
+    <div class="mt-5 flex items-start justify-between gap-4">
+      <h3 class="font-serif text-5xl sm:text-6xl leading-none group-hover:text-tang transition">${p.title}</h3>
+      <span class="shrink-0 text-xs border border-white/25 rounded-full px-3 py-1 mt-2">${p.status}</span>
+    </div>
+    <p class="mt-3 text-chalk/85 max-w-md">${p.desc}</p><p class="mt-1 text-sm text-dim">${p.tags}</p>`;
+  return p.link && p.link !== "#"
+    ? `<a href="${p.link}" target="_blank" rel="noopener" class="group shrink-0 w-[78vw] sm:w-[30rem] block">${cardBody}</a>`
+    : `<article class="group shrink-0 w-[78vw] sm:w-[30rem] block">${cardBody}</article>`;
+}).join("");
+$("langs").innerHTML = C.languages.map(l => `
+  <div class="fade">
+    <div class="flex items-baseline justify-between"><h3 class="font-serif text-5xl">${l.name}</h3><span class="text-tang">${l.level}</span></div>
+    <div class="h-[3px] bg-white/15 mt-4"><div class="bar h-full bg-tang" data-pct="${l.pct}"></div></div>
+    <p class="mt-4 text-2xl text-dim">${l.hello}</p>
+  </div>`).join("");
+$("timeline").innerHTML = C.journey.map(j => `
+  <li class="pl-8 relative fade"><span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-tang"></span>
+    <p class="text-tang">${j.year}</p><h3 class="font-serif text-4xl">${j.title}</h3><p class="text-dim mt-1 text-lg">${j.text}</p></li>`).join("");
+$("socials").innerHTML = C.socials.map(s =>
+  `<a href="${s.url}" target="_blank" rel="noopener" class="px-6 py-3 rounded-full border border-chalk/60 hover:bg-chalk hover:text-ink transition">${s.label}</a>`).join("");
+
+// ---- rotating greeting ----
+let gi = 0; const g = $("greet");
+function showGreet() { g.textContent = C.greetings[gi % C.greetings.length]; g.classList.remove("swap"); void g.offsetWidth; g.classList.add("swap"); gi++; }
+showGreet(); if (!reduce) setInterval(showGreet, 2200);
+
+// ---- scroll: progress bar + horizontal work track ----
+const wrap = $("work"), track = $("track"), ws = [...document.querySelectorAll(".w")];
+function sizeWork() {
+  const travel = Math.max(0, track.scrollWidth - innerWidth);
+  wrap.style.height = (travel + innerHeight) + "px";
+}
+function onScroll() {
+  const h = document.documentElement;
+  const docMax = Math.max(1, h.scrollHeight - innerHeight);
+  $("bar").style.width = Math.min(100, Math.max(0, (h.scrollTop / docMax) * 100)) + "%";
+
+  const sr = $("statement").getBoundingClientRect();
+  const sp = Math.min(1, Math.max(0, (innerHeight * .8 - sr.top) / (sr.height + innerHeight * .2)));
+  ws.forEach((w, i) => w.style.opacity = (reduce || i < sp * ws.length) ? 1 : .15);
+
+  const r = wrap.getBoundingClientRect();
+  const travel = Math.max(0, track.scrollWidth - innerWidth);
+  const max = Math.max(1, wrap.offsetHeight - innerHeight);
+  const p = travel > 0 ? Math.min(1, Math.max(0, -r.top / max)) : 0;
+  track.style.transform = `translateX(${-p * travel}px)`;
+}
+addEventListener("load", () => { sizeWork(); onScroll(); });
+addEventListener("resize", () => { sizeWork(); onScroll(); });
+addEventListener("scroll", onScroll, { passive: true });
+sizeWork();
+onScroll();
+
+// ---- reveal, bars, count-up ----
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target);
+  const b = e.target.querySelector(".bar"); if (b) b.style.width = b.dataset.pct + "%";
+  const n = e.target.querySelector("[data-n]"); if (n) count(n);
+}), { threshold: .2 });
+document.querySelectorAll(".fade").forEach(el => io.observe(el));
+function count(el) {
+  const end = +el.dataset.n, s = el.dataset.s, t0 = performance.now();
+  (function tick(t) { const k = reduce ? 1 : Math.min(1, (t - t0) / 1500);
+    el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + (k === 1 ? s : ""); if (k < 1) requestAnimationFrame(tick); })(t0);
+}
+</script>
+</body>
+</html>
